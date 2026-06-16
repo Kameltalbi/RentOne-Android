@@ -1,0 +1,34 @@
+# Android Studio
+.idea/
+*.iml
+
+# Gradle
+.gradle/
+build/
+*/build/
+
+# Local configuration
+local.properties
+
+# NDK
+.externalNativeBuild/
+.cxx/
+
+# Captures
+captures/
+
+# MacOS
+.DS_Store
+
+# Logs
+*.log
+
+# Kotlin
+.kotlin/
+
+# Generated files
+generated/
+
+# Signing keys
+*.jks
+*.keystore

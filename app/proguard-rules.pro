@@ -1,0 +1,1 @@
+# RentOne ProGuard rules
