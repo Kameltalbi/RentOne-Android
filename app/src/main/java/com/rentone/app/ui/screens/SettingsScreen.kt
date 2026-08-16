@@ -59,12 +59,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import android.content.Intent
+import android.net.Uri
+import com.rentone.app.R
 import com.rentone.app.domain.model.AppLanguage
 import com.rentone.app.domain.model.SubscriptionPlan
 import com.rentone.app.ui.components.CountBadge
@@ -104,6 +109,10 @@ fun SettingsScreen(
     onLogout: () -> Unit = {},
     onShowInfo: (String) -> Unit = {}
 ) {
+    val context = LocalContext.current
+    val openUrl: (String) -> Unit = { url ->
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+    }
     var dialog by remember { mutableStateOf(SettingsDialog.NONE) }
     var signature by remember { mutableStateOf(state.receiptSignature) }
     var bankDetails by remember { mutableStateOf(state.bankDetails) }
@@ -298,7 +307,12 @@ fun SettingsScreen(
                         iconTint = Primary,
                         title = "Nous contacter",
                         subtitle = "Obtenez de l'aide",
-                        onClick = { onShowInfo("Contact : support@onerent.app") }
+                        onClick = {
+                            val email = context.getString(R.string.support_email)
+                            context.startActivity(
+                                Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$email"))
+                            )
+                        }
                     )
                     SettingsDivider()
                     SettingsRow(
@@ -307,7 +321,7 @@ fun SettingsScreen(
                         iconTint = Color(0xFF9333EA),
                         title = "Conditions d'utilisation",
                         subtitle = "Consulter les conditions",
-                        onClick = { onShowInfo("Conditions d'utilisation bientôt disponibles") }
+                        onClick = { openUrl(context.getString(R.string.terms_of_service_url)) }
                     )
                     SettingsDivider()
                     SettingsRow(
@@ -316,7 +330,7 @@ fun SettingsScreen(
                         iconTint = Primary,
                         title = "Politique de confidentialité",
                         subtitle = "Comment nous protégeons vos données",
-                        onClick = { onShowInfo("Politique de confidentialité bientôt disponible") }
+                        onClick = { openUrl(context.getString(R.string.privacy_policy_url)) }
                     )
                     SettingsDivider()
                     SettingsRow(
@@ -324,8 +338,8 @@ fun SettingsScreen(
                         iconBg = Color(0xFFEFF6FF),
                         iconTint = Color(0xFF2563EB),
                         title = "À propos",
-                        subtitle = "Version 1.0.0",
-                        onClick = { onShowInfo("OneRent v1.0.0") }
+                        subtitle = "Version 1.0.0 · com.onerent.android",
+                        onClick = { onShowInfo("OneRent v1.0.0\nPackage: com.onerent.android") }
                     )
                 }
             }

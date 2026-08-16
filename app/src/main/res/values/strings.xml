@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">OneRent</string>
+    <string name="privacy_policy_url" translatable="false">https://kameltalbi.github.io/RentOne-Android/privacy.html</string>
+    <string name="terms_of_service_url" translatable="false">https://kameltalbi.github.io/RentOne-Android/terms.html</string>
+    <string name="support_email" translatable="false">support@onerent.app</string>
 </resources>

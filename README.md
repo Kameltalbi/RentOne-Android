@@ -1,6 +1,6 @@
 # OneRent Android App
 
-Application Android native OneRent.
+Application Android native OneRent (gestion locative).
 
 ## Stack
 
@@ -9,6 +9,7 @@ Application Android native OneRent.
 - Room
 - DataStore
 - Navigation Compose
+- Google Play Billing
 
 ## Build
 
@@ -17,18 +18,21 @@ export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
 ./gradlew assembleDebug
 ```
 
-## Run on device/emulator
+## Release (Play Store)
+
+Voir [`AAB_RELEASE.md`](AAB_RELEASE.md).
 
 ```bash
-./gradlew installDebug
+./gradlew bundleRelease
 ```
 
 ## App metadata
 
 - App name: `OneRent`
-- Package: `com.rentone.app`
+- Application ID (Play): `com.onerent.android`
+- Namespace (code): `com.rentone.app`
 - Min SDK: 26
-- Target SDK: 35
+- Target SDK: 36
 
 ## Important
 

@@ -91,14 +91,13 @@ class BillingManager(context: Context) : PurchasesUpdatedListener {
         }
         val details = productDetails[productId]
         if (details == null) {
-            _lastError.value = "Produit Play Store non configuré ($productId). Activez-le dans la Play Console."
-            onSuccess(plan)
+            _lastError.value =
+                "Produit Play Store non configuré ($productId). Activez-le dans la Play Console."
             return
         }
         val offer = details.subscriptionOfferDetails?.firstOrNull()?.offerToken
         if (offer == null) {
             _lastError.value = "Offre d'abonnement introuvable"
-            onSuccess(plan)
             return
         }
         val productParams = BillingFlowParams.ProductDetailsParams.newBuilder()
